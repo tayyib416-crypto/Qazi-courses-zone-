@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qazi Courses Zone</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#fff;padding:20px;min-height:100vh}
+h1{text-align:center;font-size:42px;margin:30px 0 8px;background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{text-align:center;color:#94a3b8;margin-bottom:25px}
+#search{width:100%;max-width:600px;display:block;margin:0 auto 30px;padding:15px 20px;border:2px solid #334155;background:#1e293b;color:#fff;border-radius:30px;font-size:16px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;max-width:1100px;margin:auto}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);padding:24px;border-radius:18px}
+.card .icon{font-size:36px;margin-bottom:12px}
+.card h3{margin-bottom:6px}
+.card p{color:#94a3b8;font-size:14px;margin-bottom:18px}
+.card a{display:inline-block;background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;text-decoration:none;padding:11px 20px;border-radius:25px;font-weight:bold}
+.empty{text-align:center;color:#94a3b8;grid-column:1/-1}
+</style>
+</head>
+<body>
+<h1>Qazi Courses Zone</h1>
+<p class="sub">15 Premium Courses • Seekho, Aage Barho</p>
+<input id="search" placeholder="🔍 Course search karo...">
+<div class="grid" id="grid"></div>
+<script>
+const courses=[
+ {name:"Microsoft Office",cat:"Computer",icon:"💻",link:"https://drive.google.com/drive/folders/1JxYcolQzZORlmwqdf9o1nbFMeffROhpG"},
+ {name:"English Spoken",cat:"English",icon:"🗣️",link:"https://drive.google.com/drive/folders/1JxYcolQzZORlmwqdf9o1nbFMeffROhpG"},
+ {name:"English Grammar",cat:"English",icon:"📖",link:"https://drive.google.com/drive/folders/1U-dUe1hXJ8wYiKxl1fhwA5M9OOClhB6w"},
+ {name:"English Conversation",cat:"English",icon:"💬",link:"https://drive.google.com/drive/folders/1X1r0xBgRfQ2TiCNHBJVAR0Q0oUwm8LYZ"},
+ {name:"Graphics Designing",cat:"Design",icon:"🎨",link:"#"},
+ {name:"Freelancing",cat:"Freelancing",icon:"💰",link:"https://drive.google.com/drive/folders/170iKmCCfPEwIj9Ud6ecj3x5U5vCOvXz4"},
+ {name:"Web Developing",cat:"Computer",icon:"🌐",link:"https://drive.google.com/drive/folders/1XWLPQVcDMaRtldh7AUlPmZQ-Y9efHTWn"},
+ {name:"Google Ads Course",cat:"Marketing",icon:"📢",link:"https://drive.google.com/drive/folders/1KB_sWINaqkKPNQvlND3bEToDGHYlCnNW"},
+ {name:"Client Hunting",cat:"Freelancing",icon:"🎯",link:"https://drive.google.com/drive/folders/1Aw3ZQ2JiSjlT-dhTAhBNGMMIYeOrVYmB"},
+ {name:"Job Interview Course",cat:"Career",icon:"🤝",link:"https://drive.google.com/drive/folders/1unE0r7dM1lVZFsulQUC95gw8_HVJYH4D"},
+ {name:"YouTube Long Video Course",cat:"YouTube",icon:"▶️",link:"https://drive.google.com/drive/folders/1GcDbkUmxxBOh0XBtk5ykvbPVLedCWopO"},
+ {name:"Termux Learning Course",cat:"Computer",icon:"📱",link:"#"},
+ {name:"Facebook Ads",cat:"Marketing",icon:"👍",link:"https://drive.google.com/drive/folders/1YL2aV8Z-ZnzEnvRUVfBYp65VKRCcdeDC?usp=drive_link"},
+ {name:"CapCut Mastery",cat:"Video Editing",icon:"✂️",link:"https://drive.google.com/drive/folders/1_fe0q5TaqItU1Yj3qH1M_LTpXpCiR4Bh"},
+ {name:"Video Editing",cat:"Video Editing",icon:"🎬",link:"https://drive.google.com/drive/folders/1JxYcolQzZORlmwqdf9o1nbFMeffROhpG"}
+];
+const grid=document.getElementById('grid');
+function show(list){
+ grid.innerHTML=list.length?list.map(c=>`<div class="card"><div class="icon">${c.icon}</div><h3>${c.name}</h3><p>${c.cat}</p><a href="${c.link}" target="_blank">Course Kholo</a></div>`).join(''):'<p class="empty">Koi course nahi mila</p>';
+}
+show(courses);
+document.getElementById('search').oninput=e=>{
+ const q=e.target.value.toLowerCase();
+ show(courses.filter(c=>c.name.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q)));
+};
+</script>
+</body>
+</html>
